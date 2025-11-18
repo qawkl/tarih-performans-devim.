@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Büyük İskender — Hayat, Fetihler, Miras</title>
+  <meta name="description" content="Büyük İskender'in yaşamı, fetihleri ve mirası — tek sayfalık, modern, renkli ve görsel bir sunum." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0710; /* siyah-mor karışımı */
+      --panel:#12081a;
+      --accent:#8a4fff; /* mor */
+      --accent-2:#5b2ca6;
+      --muted:#bdb6c9;
+      --glass: rgba(255,255,255,0.04);
+      --radius:16px;
+      --glass-2: linear-gradient(135deg, rgba(138,79,255,0.12), rgba(91,44,166,0.08));
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(90,40,170,0.18), transparent 8%),
+                  radial-gradient(900px 400px at 90% 90%, rgba(60,20,100,0.12), transparent 8%),
+                  var(--bg);
+      color: #eee; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      padding:32px; -webkit-user-select:none; user-select:none;
+    }
+    .container{max-width:1100px;margin:0 auto}
+
+    header{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+    .logo{
+      width:86px;height:86px;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(91,44,166,0.35);
+      flex-shrink:0;border:2px solid rgba(255,255,255,0.05)
+    }
+    .logo svg{width:56px;height:56px;filter:drop-shadow(0 6px 18px rgba(0,0,0,0.6))}
+    h1{font-family:'Playfair Display',serif;font-size:24px;margin:0;color:#fff}
+    p.lead{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+    main{display:grid;grid-template-columns:1fr 360px;gap:24px}
+
+    /* Left column */
+    .sheet{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:22px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .hero{display:flex;gap:20px;align-items:flex-start}
+    .hero .portrait{width:220px;height:220px;border-radius:14px;flex-shrink:0;background:var(--glass-2);display:flex;align-items:center;justify-content:center;position:relative;padding:14px}
+    .portrait svg{width:100%;height:100%;object-fit:cover}
+    .hero .intro{flex:1}
+    .intro h2{margin:0;font-family:'Playfair Display';font-size:20px}
+    .meta{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+    .chip{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px;font-size:13px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* timeline */
+    .timeline{margin-top:18px}
+    .event{display:flex;gap:14px;padding:12px;border-radius:12px;margin-bottom:10px;background:linear-gradient(90deg, rgba(138,79,255,0.04), transparent);border:1px solid rgba(138,79,255,0.06)}
+    .event .date{width:86px;font-weight:600;color:var(--accent);font-size:13px}
+    .event .desc{flex:1;color:var(--muted);font-size:14px}
+
+    /* map-ish grid */
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+    .card{background:var(--panel);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .card h3{margin:0 0 8px;font-size:15px}
+    .facts{display:flex;flex-direction:column;gap:6px}
+    .fact{font-size:13px;color:var(--muted)}
+
+    /* right column */
+    aside{position:relative}
+    .toc{position:sticky;top:36px}
+    .toc .box{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .toc h4{margin:0 0 8px}
+    .nav{display:flex;flex-direction:column;gap:8px}
+    .nav a{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;color:var(--muted);text-decoration:none;border:1px solid transparent}
+    .nav a:hover{background:rgba(138,79,255,0.06);color:#fff}
+
+    /* quotes and legacy */
+    blockquote{margin:12px 0;padding:14px;border-left:4px solid var(--accent);background:rgba(138,79,255,0.03);border-radius:8px;color:var(--muted)}
+
+    /* interactive */
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;color:#fff;font-weight:600;cursor:pointer}
+    .muted-btn{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* responsive */
+    @media (max-width:980px){
+      main{grid-template-columns:1fr;}
+      .portrait{width:160px;height:160px}
+      .toc{position:static}
+    }
+
+    /* small flourish */
+    .sparkle{position:absolute;inset:auto 8px 8px auto;width:62px;height:62px;pointer-events:none;opacity:0.12}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo" aria-hidden>
+        <!-- minimalist Alexander helmet icon (SVG) -->
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity="0.95"/>
+              <stop offset="1" stop-color="#fff" stop-opacity="0.6"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="12" fill="url(#g)" opacity="0.06"/>
+          <path d="M10 42c6-10 36-10 44-8l-6-12c-8 6-30 6-38 12v8z" fill="#fff" opacity="0.85"/>
+          <path d="M20 20c8-4 20-4 28-2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Büyük İskender</h1>
+        <p class="lead">Makedon prensi, fetihlerin lideri. Kısa ama yoğun hayat — 356–323 BCE</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="sheet" id="overview">
+        <div class="hero">
+          <div class="portrait" role="img" aria-label="Büyük İskender silueti">
+            <!-- decorative vector portrait inspired by classical busts -->
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="p" x1="0" x2="1">
+                  <stop offset="0" stop-color="#8a4fff" stop-opacity="0.95"/>
+                  <stop offset="1" stop-color="#5b2ca6" stop-opacity="0.95"/>
+                </linearGradient>
+              </defs>
+              <rect width="200" height="200" rx="14" fill="url(#p)" />
+              <g transform="translate(28,26) scale(1.04)">
+                <path d="M70 24c-12 0-28 12-28 28s12 32 12 44 8 26 16 26 16-8 16-20 12-18 12-32-6-46-28-46z" fill="rgba(255,255,255,0.12)"/>
+                <path d="M64 40c-6 0-12 6-12 12s6 16 12 20 18 6 26 2 8-20 4-28-18-6-30-6z" fill="rgba(255,255,255,0.18)"/>
+                <circle cx="70" cy="42" r="2.5" fill="rgba(0,0,0,0.6)"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="intro">
+            <h2>Hayat ve Kısa Öz</h2>
+            <p style="color:var(--muted);line-height:1.5">MÖ 356'da Pella'da doğan II. Filip'in oğlu, Makedon prens II. <strong>Alexandros</strong>—bizim bildiğimiz adıyla Büyük İskender—21 yıllık bir saltanat süresinde Pers İmparatorluğu'nu yıkarak, Anadolu'dan Hindistan'a kadar uzanan bir imparatorluk kurdu. Askerî dehası, cesareti ve kararlı liderliği onu tarihin en etkili komutanlarından biri yaptı.</p>
+
+            <div class="meta" style="margin-top:12px">
+              <div class="chip">Doğum: 356 MÖ — Pella</div>
+              <div class="chip">Ölüm: 323 MÖ — Babil</div>
+              <div class="chip">Ana dil: Dor lehçesi (Makedon/Antik Yunanca)</div>
+            </div>
+
+            <div style="margin-top:12px">
+              <button class="btn" onclick="document.getElementById('timeline').scrollIntoView({behavior:'smooth'})">Zaman Çizelgesine Git</button>
+              <button class="btn muted-btn" style="margin-left:8px" onclick="toggleSources()">Kaynaklar</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="timeline" class="timeline" style="margin-top:18px">
+          <h3 style="font-family:'Playfair Display',serif;margin:0 0 10px">Zaman Çizelgesi</h3>
+
+          <div class="event">
+            <div class="date">356 MÖ</div>
+            <div class="desc">Pella'da doğdu. Annesi Olympias, babası II. Filip—çocukluğu hem askeri hem kültürel eğitimle geçti.</div>
+          </div>
+
+          <div class="event">
+            <div class="date">340–338 MÖ</div>
+            <div class="desc">Genç yaşta Balkan seferlerinde komutanlık yaptı; Makedonya'nın hegemonya kurmasına katkıda bulundu.</div>
+          </div>
+
+          <div class="event">
+            <div class="date">336 MÖ</div>
+            <div class="desc">II. Filip'in öldürülmesiyle tahta geçti; Yunan şehir devletlerinin liderliğini üstlendi.</div>
+          </div>
+
+          <div class="event">
+            <div class="date">334–330 MÖ</div>
+            <div class="desc">Asya Seferi başladı: Granikos, İssos ve Gaugamela zaferleriyle Pers İmparatorluğu çöktü.</div>
+          </div>
+
+          <div class="event">
+            <div class="date">327–325 MÖ</div>
+            <div class="desc">Hindistan'a sefer: Hydaspes Savaşı (MÖ 326) dahil birçok çatışma; askerler Hindistan ötesine geçmeyi reddedince dönüş başladı.</div>
+          </div>
+
+          <div class="event">
+            <div class="date">323 MÖ</div>
+            <div class="desc">Babil'de ani bir hastalık ve ardından ölümü—genç yaşta, ancak ardında kültürel sentez ve geniş topraklar bıraktı.</div>
+          </div>
+        </div>
+
+        <div class="grid" style="margin-top:18px">
+          <div class="card">
+            <h3>Askerî Taktikler</h3>
+            <div class="facts">
+              <div class="fact">Falanx ve atlı birliklerin koordinasyonu.</div>
+              <div class="fact">Beklenmedik manevralar, hızlı lojistik ve moral yönetimi.</div>
+              <div class="fact">Kuşatma teknikleri ve yerel müttefiklerin kullanımı.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Kültürel Politikalar</h3>
+            <div class="facts">
+              <div class="fact">Fethettiği bölgelerde Yunan kültürünü yaydı (Helenleşme).</div>
+              <div class="fact">Pers saray yönetimini benimsedi, melez evlilikleri teşvik etti.</div>
+              <div class="fact">Yeni şehirler (İskenderiye gibi) kurdu; ticaret yollarını destekledi.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Önemli Savaşlar</h3>
+            <div class="facts">
+              <div class="fact">Granikos (334 MÖ) — Anadolu açılımı.</div>
+              <div class="fact">İssos (333 MÖ) — Pers Kralı III. Darius'a karşı zafer.</div>
+              <div class="fact">Gaugamela (331 MÖ) — Pers İmparatorluğu'nun çöküşü.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Miras</h3>
+            <div class="facts">
+              <div class="fact">Helenistik çağın başlangıcı; bilim, sanat ve ticarette yoğunlaşma.</div>
+              <div class="fact">Askerî strateji kitaplarında örnek gösterilir; imparatorluk kısa ömürlü ama etkisi uzun sürdü.</div>
+            </div>
+          </div>
+        </div>
+
+        <blockquote>
+          "Dünya onun kampıydı; sınırlı değildir."<br>
+          <small style="color:var(--muted)">— (özet) Büyük İskender'in vizyonu</small>
+        </blockquote>
+
+        <h3 style="margin-top:8px">Hızlı Bilgiler</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+          <div class="chip">Atı: Bucephalus</div>
+          <div class="chip">Yaptığı şehir sayısı: onlarca (İskenderiye başlıcaları)</div>
+          <div class="chip">Dönem: MÖ 4. yüzyıl</div>
+          <div class="chip">Dil ve kültür: Helenistik sentez</div>
+        </div>
+
+        <footer>
+          <div style="padding-top:10px">
+        </footer>
+      </section>
+
+      <aside class="toc">
+        <div class="box">
+          <h4>İçerik</h4>
+          <nav class="nav">
+            <a href="#overview">Özet</a>
+            <a href="#timeline">Zaman Çizelgesi</a>
+            <a href="#sources" onclick="toggleSources();return false;">Kaynaklar</a>
+            <a href="#legacy" onclick="scrollToLegacy();return false;">Miras</a>
+          </nav>
+
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn" onclick="toPDF()">PDF Olarak Çıkar</button>
+            <button class="btn muted-btn" onclick="toggleTheme()">Tema Değiştir</button>
+          </div>
+
+          <div style="margin-top:12px;color:var(--muted);font-size:13px">
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="box" style="margin-top:12px">
+          <h4 style="margin-bottom:8px">Öne Çıkan Alıntı</h4>
+          <div style="color:var(--muted);font-size:13px">"Cesaret, önderliği yarattı. Önderlik; tarih yazdırır."</div>
+        </div>
+      </aside>
+    </main>
+
+    <section id="legacy" class="sheet" style="margin-top:18px">
+      <h3 style="margin-top:0">Miras ve Değerlendirme</h3>
+      <p style="color:var(--muted);line-height:1.6">Büyük İskender, fetihleriyle hem barışın hem de çatışmanın tohumlarını ekti. Kurduğu Helenistik düzen, bilimsel gelişmeleri, astronomiyi, tıbbi bilgiyi ve dünyanın farklı bölgeleri arasındaki ticareti hızlandırdı. Öte yandan fetihler toplumsal travmalar, yerel yönetimlerin çöküşü ve ardında güç savaşları bıraktı. İmparatorluğun mirası, yalnızca toprak kazancı değil, farklı kültürlerin etkileşimiyle yeni bir dünya görüşünün doğmasıdır.</p>
+
+      <h4 style="margin-top:12px">Kısa Eleştirel Bakış</h4>
+      <ul style="color:var(--muted)">
+        <li>Askerî dehası inkâr edilemez; fakat imparatorluğu sürdürülebilir bir devlet kuramadı.</li>
+        <li>Yerel halklarla ilişkilerde bazen zorlayıcı ve baskıcı politikalar uygulandı.</li>
+        <li>Bazı kaynaklar onun kişisel mitini abartırken, çağdaş kaynaklar daha karmaşık bir portre çizer.</li>
+      </ul>
+
+      <div id="sources" style="display:none;margin-top:12px">
+        <h4>İnceleme için kaynaklar</h4>
+        <p style="color:var(--muted);font-size:13px">Tarihsel derlemeler, arkeolojik raporlar ve modern biyografiler temel alındı. Orijinal antik metinler: Arrian, Plutarch, Curtius Rufus; modern incelemeler için akademik makaleler ve ansiklopedik derlemeler önerilir.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <svg class="sparkle" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><circle cx="14" cy="86" r="14" fill="url(#s)" opacity="0.14"/><defs><linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#8a4fff"/><stop offset="1" stop-color="#5b2ca6"/></linearGradient></defs></svg>
+
+  <script>
+    // Small interactive enhancements
+    function toggleSources(){
+      const el = document.getElementById('sources');
+      if(!el) return;
+      el.style.display = (el.style.display === 'none' || el.style.display === '') ? 'block' : 'none';
+      if(el.style.display === 'block') el.scrollIntoView({behavior:'smooth'});
+    }
+
+    function scrollToLegacy(){
+      document.getElementById('legacy').scrollIntoView({behavior:'smooth'});
+    }
+
+    function toggleTheme(){
+      // simple theme inversion for user preference
+      const r = document.documentElement;
+      if(r.style.getPropertyValue('--bg') === 'var(--bg)'){
+        // not set -> set inverted
+        r.style.setProperty('--bg','#f7f6fb');
+        r.style.setProperty('--panel','#ffffff');
+        r.style.setProperty('--muted','#4b3b6b');
+        r.style.setProperty('--accent','#6a2ef6');
+      } else {
+        r.style.removeProperty('--bg'); r.style.removeProperty('--panel'); r.style.removeProperty('--muted'); r.style.removeProperty('--accent');
+      }
+      document.body.classList.toggle('light-mode');
+    }
+
+    function toPDF(){
+      // Minimal client-side print to PDF trigger
+      window.print();
+    }
+
+    // tiny performance: make chips copyable on click
+    document.addEventListener('click', function(e){
+      const chip = e.target.closest('.chip');
+      if(!chip) return;
+      const t = chip.innerText.trim();
+      navigator.clipboard?.writeText(t).then(()=>{
+        const prev = chip.innerHTML;
+        chip.innerHTML = 'Kopyalandı ✓';
+        setTimeout(()=> chip.innerHTML = prev,900);
+      }).catch(()=>{});
+    });
+
+    // remove user-select lock for content when they start typing in the page (accessibility)
+    document.addEventListener('keydown', ()=>{document.body.style.userSelect='auto'})
+  </script>
+</body>
+</html>
